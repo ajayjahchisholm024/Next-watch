@@ -1,0 +1,101 @@
+:root {
+  --brand: #0f1b3d;
+  --accent: #3dd6f5;
+  --bg: #0f1b3d;
+}
+
+body {
+  background: var(--bg);
+}
+
+.site-header {
+  background: var(--brand);
+  color: #fff;
+}
+
+.site-footer {
+  background: white;
+}
+
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: #29154d;
+  border-color: #29154d;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.result-btn {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.result-btn:hover {
+  border-color: var(--accent);
+}
+
+.result-btn[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: #efe9fa;
+}
+
+.result-btn img {
+  width: 60px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  flex-shrink: 0;
+}
+
+.result-name {
+  font-weight: 600;
+  display: block;
+}
+
+.show-image {
+  max-height: 300px;
+  object-fit: cover;
+}
+
+#season-chart {
+  width: 100%;
+}
+
+.stats dd {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.chart-text li.active {
+  font-weight: 700;
+}
+
+td:nth-child(3) {
+  white-space: nowrap;
+}
+
+@media (max-width: 575px) {
+  .site-header h1 {
+    font-size: 1.5rem;
+  }
+}
