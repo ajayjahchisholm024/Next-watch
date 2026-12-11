@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binge Planner - Plan your next TV binge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header py-4 mb-4">
+    <div class="container">
+      <h1 class="h2 mb-1">Binge Planner</h1>
+      <p class="mb-0">Find a show, pick a season and see how many days it will take you to finish it.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container mb-5">
+    <section aria-labelledby="search-heading" class="card p-3 mb-4">
+      <h2 id="search-heading" class="h4">1. Search for a show</h2>
+      <form id="search-form" class="row g-2 align-items-end" novalidate>
+        <div class="col-12 col-md-9">
+          <label for="search-input" class="form-label">Show title</label>
+          <input id="search-input" type="search" class="form-control" placeholder="e.g. Breaking Bad" required>
+        </div>
+        <div class="col-12 col-md-3 d-grid">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="status" class="status mb-4" role="status" aria-live="polite"></div>
+
+    <section id="results-section" aria-labelledby="results-heading" class="mb-4" hidden>
+      <h2 id="results-heading" class="h4">2. Choose a show</h2>
+      <ul id="results" class="results list-unstyled row g-3"></ul>
+    </section>
+
+    <section id="show-section" aria-labelledby="show-title" class="card p-3 mb-4" hidden>
+      <div class="row g-3">
+        <div class="col-12 col-sm-4 col-lg-3">
+          <img id="show-image" class="img-fluid rounded show-image" src="img/no-image.svg" alt="">
+        </div>
+        <div class="col-12 col-sm-8 col-lg-9">
+          <h2 id="show-title" class="h3" tabindex="-1"></h2>
+          <p id="show-meta" class="text-muted"></p>
+          <p id="show-summary"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner-section" aria-labelledby="planner-heading" hidden>
+      <h2 id="planner-heading" class="h4">3. Plan your binge</h2>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card p-3 h-100">
+            <form id="planner-form" class="row g-3">
+              <div class="col-12">
+                <label for="season-select" class="form-label">Season</label>
+                <select id="season-select" class="form-select"></select>
+              </div>
+              <div class="col-12">
+                <label for="hours-input" class="form-label">Hours I can watch per day</label>
+                <input id="hours-input" type="number" class="form-control" min="0.5" max="24" step="0.5" value="2">
+              </div>
+            </form>
+
+            <dl class="stats row mt-3 mb-0">
+              <dt class="col-7">Episodes</dt>
+              <dd id="stat-episodes" class="col-5">0</dd>
+              <dt class="col-7">Total runtime</dt>
+              <dd id="stat-runtime" class="col-5">0 min</dd>
+              <dt class="col-7">Days to finish</dt>
+              <dd id="stat-days" class="col-5">0</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <figure class="card p-3 h-100 mb-0">
+            <figcaption id="chart-label" class="h5">Episodes per season</figcaption>
+            <canvas id="season-chart" height="220" role="img" aria-labelledby="chart-label" aria-describedby="chart-text"></canvas>
+            <p class="small text-muted mt-2 mb-1">Text version of the chart:</p>
+            <ul id="chart-text" class="chart-text small mb-0"></ul>
+          </figure>
+        </div>
+      </div>
+
+      <div class="card p-3 mt-4">
+        <h3 class="h5" id="episodes-heading">Episodes</h3>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped mb-0" aria-labelledby="episodes-heading">
+            <thead>
+              <tr>
+                <th scope="col">Ep</th>
+                <th scope="col">Title</th>
+                <th scope="col">Aired</th>
+                <th scope="col">Runtime</th>
+              </tr>
+            </thead>
+            <tbody id="episode-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-3">
+    <div class="container small">
+      TV data provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze</a>
+      under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> licence.
+      Built by Jabulani Jackson.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
