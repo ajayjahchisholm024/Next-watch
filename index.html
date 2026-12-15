@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next-Watch - Happy Binging!</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Site Header -->
+  <header class="site-header py-4 mb-4">
+    <div class="container">
+      <h1>Plan Your Next Watch!</h1>
+      <p class="mb-0">Find a series, pick a season and see how long it will take you to finish it. <strong class="slogan">Happy Binging!</strong></p>
+    </div>
+  </header>
+
+  <!-- Show selector -->
+  <main class="container mb-5 flex-grow-1">
+    <section class="mb-4" aria-label="Search">
+      <form id="search-form" class="search-bar" role="search" novalidate>
+        <label for="search-input" class="visually-hidden">Show title</label>
+        <input id="search-input" type="search" placeholder="Search" required>
+        <button type="submit" aria-label="Search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <div id="status" class="status mb-4" role="status" aria-live="polite"></div>
+
+    <!-- Show Selector -->
+    <section id="results-section" aria-labelledby="results-heading" class="mb-4" hidden>
+      <h2 id="results-heading" class="h4">Choose a show</h2>
+      <ul id="results" class="list-unstyled row g-3"></ul>
+    </section>
+
+    <section id="show-section" aria-labelledby="show-title" class="card p-3 mb-4" hidden>
+      <div class="row g-3">
+        <div class="col-12 col-sm-4 col-lg-3">
+          <img id="show-image" class="img-fluid rounded show-image" src="img/no-image.svg" alt="">
+        </div>
+        <div class="col-12 col-sm-8 col-lg-9">
+          <h2 id="show-title" class="h3" tabindex="-1"></h2>
+          <p id="show-meta" class="text-muted"></p>
+          <p id="show-summary"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Binge Planner -->
+    <section id="planner-section" aria-labelledby="planner-heading" class="mb-5" hidden>
+      <h2 id="planner-heading" class="h4">Plan your binge</h2>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card p-3 h-100">
+            <div class="mb-3">
+              <label for="season-select" class="form-label">Season</label>
+              <select id="season-select" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+              <label for="hours-input" class="form-label">Hours I can watch per day</label>
+              <input id="hours-input" type="number" class="form-control" min="0.5" max="24" step="0.5" value="2">
+            </div>
+
+            <dl class="stats row mb-0">
+              <dt class="col-7">Episodes</dt>
+              <dd id="stat-episodes" class="col-5">0</dd>
+              <dt class="col-7">Total runtime</dt>
+              <dd id="stat-runtime" class="col-5">0 min</dd>
+              <dt class="col-7">Days to finish</dt>
+              <dd id="stat-days" class="col-5">0</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <figure class="card p-3 h-100 mb-0">
+            <figcaption class="h5">Episodes per season</figcaption>
+            <canvas id="season-chart" height="220" role="img"></canvas>
+          </figure>
+        </div>
+      </div>
+
+      <div class="card p-3 mt-4">
+        <h3 id="episodes-heading" class="h5">Episodes</h3>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped mb-0" aria-labelledby="episodes-heading">
+            <thead>
+              <tr>
+                <th scope="col">Ep</th>
+                <th scope="col">Title</th>
+                <th scope="col">Aired</th>
+                <th scope="col">Runtime</th>
+              </tr>
+            </thead>
+            <tbody id="episode-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finderlink -->
+    <aside class="finderlink" aria-label="Streaming site finders">
+      <p><strong> Need somewhere to watch? </strong>
+      <p>Movie Sites Finder: <a href="https://www.bestfreestreaming.org/" target="_blank" rel="noopener">BestFreeStreaming</a></p>
+      <p>Anime Sites Finder: <a href="https://kuroiru.co/app" target="_blank" rel="noopener">Kuroiru</a></p>
+      <p class="mb-0"><small>Heads up: these sites may have ads and pop-ups, so use an ad-blocker and browse carefully. <strong class="slogan">Happy Binging!</strong> </small></p>
+    </aside>
+  </main>
+
+  <footer class="site-footer py-3 mt-auto">
+    <div class="container small text-center">
+      &copy; 2026 TV data provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze</a>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
