@@ -1,0 +1,139 @@
+/* Colours used across the site */
+:root {
+  --brand: orangered;
+  --accent: white;
+  --bg: white;
+}
+
+/* Page background and main font */
+body {
+  background: var(--bg);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+/* Header bar at the top */
+.site-header {
+  background: var(--brand);
+  color: black;
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+/* Main title */
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  text-decoration: underline;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Section headings and chart caption */
+h2,
+h3,
+figcaption {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+}
+
+/* Slogan */
+.slogan {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 2px;
+}
+
+/* Search bar */
+.search-bar {
+  display: flex;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--brand);
+  border-right: none;
+  border-radius: 40px 0 0 40px;
+  padding: 0.6rem;
+  font-size: 1.1rem;
+}
+
+.search-bar button {
+  width: 64px;
+  background: lightgrey;
+  border: 1px solid var(--brand);
+  border-radius: 0 40px 40px 0;
+}
+
+.search-bar button:hover {
+  background: var(--brand);
+}
+
+/* Show result cards (each card is a button) */
+.result-btn {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: var(--accent);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: 0 0 7px grey;
+}
+
+.result-btn[aria-pressed="true"] {
+  background: var(--brand);
+}
+
+.result-btn img {
+  width: 60px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  flex-shrink: 0;
+}
+
+.result-name {
+  font-weight: 600;
+  display: block;
+}
+
+/* Selected show poster */
+.show-image {
+  max-height: 300px;
+  object-fit: cover;
+}
+
+/* Planner numbers (episodes, runtime, days) */
+.stats dd {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Canvas chart */
+#season-chart {
+  width: 100%;
+}
+
+/* Episode table - keep dates on one line */
+td:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* Streaming site finder box */
+.finderlink {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 7px grey;
+  border: 1px solid var(--brand);
+}
+
+/* Links */
+a {
+  color: black;
+}
+
+/* Footer */
+.site-footer {
+  background: lightgrey;
+}
